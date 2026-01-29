@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>One Bite Cafe - Fresh Bites, Big Vibes ✨</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;900&family=Bebas+Neue&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-dark: #0f0f14;
+            --bg-darker: #08080c;
+            --accent-pink: #ff006e;
+            --accent-orange: #ff6b35;
+            --accent-yellow: #ffbe0b;
+            --accent-cyan: #00f5ff;
+            --text-light: #ffffff;
+            --text-gray: #a8a8b3;
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-light);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Floating sparkles background */
+        .sparkles {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .sparkle {
+            position: absolute;
+            font-size: 12px;
+            animation: float 15s infinite;
+            opacity: 0;
+        }
+
+        @keyframes float {
+            0%, 100% { opacity: 0; transform: translateY(0) rotate(0deg); }
+            10%, 90% { opacity: 0.6; }
+            50% { transform: translateY(-100vh) rotate(360deg); }
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            padding: 2rem;
+            text-align: center;
+            background: radial-gradient(circle at 50% 50%, #2a0845, #14141c, var(--bg-dark));
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(255, 0, 110, 0.3), transparent 70%);
+            top: -200px;
+            right: -200px;
+            border-radius: 50%;
+            animation: pulse 8s ease-in-out infinite;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(255, 190, 11, 0.2), transparent 70%);
+            bottom: -150px;
+            left: -150px;
+            border-radius: 50%;
+            animation: pulse 6s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.2); opacity: 0.8; }
+        }
+
+        .hero-badge {
+            background: linear-gradient(135deg, var(--glass-bg), rgba(255, 255, 255, 0.02));
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+            animation: fadeInDown 1s ease;
+            z-index: 2;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(3rem, 10vw, 8rem);
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--accent-pink), var(--accent-orange), var(--accent-yellow));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+            letter-spacing: -0.02em;
+            line-height: 0.95;
+            animation: fadeInZoom 1.2s ease;
+            z-index: 2;
+            position: relative;
+        }
+
+        .hero-subtext {
+            font-size: clamp(1rem, 2.5vw, 1.4rem);
+            color: var(--text-gray);
+            max-width: 700px;
+            margin: 0 auto 3rem;
+            line-height: 1.6;
+            animation: fadeIn 1.5s ease;
+            z-index: 2;
+            position: relative;
+        }
+
+        .hero-ctas {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            animation: fadeInUp 1.8s ease;
+            z-index: 2;
+            position: relative;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-pink), var(--accent-orange));
+            color: white;
+            box-shadow: 0 10px 40px rgba(255, 0, 110, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 15px 50px rgba(255, 0, 110, 0.5);
+        }
+
+        .btn-secondary {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border: 2px solid var(--glass-border);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-3px) scale(1.05);
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--accent-cyan);
+            box-shadow: 0 10px 40px rgba(0, 245, 255, 0.3);
+        }
+
+        .floating-emojis {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .emoji {
+            position: absolute;
+            font-size: 3rem;
+            opacity: 0.3;
+            animation: floatEmoji 20s infinite;
+        }
+
+        @keyframes floatEmoji {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(50px, -50px) rotate(90deg); }
+            50% { transform: translate(-30px, -100px) rotate(180deg); }
+            75% { transform: translate(30px, -50px) rotate(270deg); }
+        }
+
+        /* Menu Section */
+        .menu-section {
+            padding: 8rem 2rem;
+            background: var(--bg-darker);
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            background: linear-gradient(135deg, var(--accent-yellow), var(--accent-orange));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            font-size: 1.2rem;
+            color: var(--text-gray);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .menu-card {
+            background: linear-gradient(135deg, var(--glass-bg), rgba(255, 255, 255, 0.02));
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: 30px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            opacity: 0;
+            transform: translateY(50px);
+        }
+
+        .menu-card.reveal {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .menu-card:hover {
+            transform: translateY(-15px) scale(1.05);
+            box-shadow: 0 20px 60px rgba(255, 107, 53, 0.3);
+            border-color: var(--accent-orange);
+        }
+
+        .menu-card-emoji {
+            font-size: 5rem;
+            margin-bottom: 1rem;
+            display: block;
+            filter: drop-shadow(0 0 20px rgba(255, 190, 11, 0.5));
+        }
+
+        .menu-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .menu-card-price {
+            font-size: 1.8rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--accent-pink), var(--accent-yellow));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-top: 1rem;
+        }
+
+        /* Order Flow Section */
+        .order-flow-section {
+            padding: 8rem 2rem;
+            background: var(--bg-dark);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .order-flow-section::before {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(0, 245, 255, 0.1), transparent 70%);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+        }
+
+        .flow-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            position: relative;
+        }
+
+        .flow-step {
+            background: linear-gradient(135deg, var(--glass-bg), rgba(255, 255, 255, 0.02));
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: 25px;
+            padding: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            opacity: 0;
+            transform: translateX(-100px);
+            transition: all 0.6s ease;
+        }
+
+        .flow-step.reveal {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .flow-step:nth-child(even) {
+            transform: translateX(100px);
+        }
+
+        .flow-step:nth-child(even).reveal {
+            transform: translateX(0);
+        }
+
+        .flow-number {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 4rem;
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            min-width: 80px;
+        }
+
+        .flow-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .flow-content p {
+            color: var(--text-gray);
+            line-height: 1.6;
+        }
+
+        .flow-icon {
+            font-size: 3rem;
+            margin-left: auto;
+        }
+
+        /* Testimonials Section */
+        .testimonials-section {
+            padding: 8rem 2rem;
+            background: var(--bg-darker);
+        }
+
+        .testimonials-scroll {
+            display: flex;
+            gap: 2rem;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            padding: 2rem 0;
+            max-width: 1400px;
+            margin: 0 auto;
+            scrollbar-width: thin;
+            scrollbar-color: var(--accent-pink) var(--glass-bg);
+        }
+
+        .testimonial-card {
+            min-width: 350px;
+            background: linear-gradient(135deg, var(--glass-bg), rgba(255, 255, 255, 0.02));
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: 25px;
+            padding: 2rem;
+            scroll-snap-align: start;
+            opacity: 0;
+            animation: fadeInLeft 1s ease forwards;
+        }
+
+        .testimonial-card:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .testimonial-card:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        .testimonial-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent-pink), var(--accent-orange));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 1rem;
+            line-height: 1.6;
+            color: var(--text-gray);
+        }
+
+        .testimonial-name {
+            font-weight: 700;
+            color: var(--accent-yellow);
+        }
+
+        /* Footer */
+        .footer {
+            padding: 4rem 2rem 2rem;
+            background: var(--bg-darker);
+            border-top: 1px solid var(--glass-border);
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .footer.reveal {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .footer h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--accent-pink), var(--accent-orange));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .footer-info {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+
+        .footer-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-gray);
+        }
+
+        .footer-item i {
+            color: var(--accent-cyan);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .social-link {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .social-link:hover {
+            transform: translateY(-5px) scale(1.1);
+            background: linear-gradient(135deg, var(--accent-pink), var(--accent-orange));
+            box-shadow: 0 10px 30px rgba(255, 0, 110, 0.3);
+        }
+
+        .footer-tagline {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--glass-border);
+            color: var(--text-gray);
+            font-size: 0.9rem;
+        }
+
+        /* Floating WhatsApp Button */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: auto;
+            height: 60px;
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0 1.5rem 0 1rem;
+            box-shadow: 0 10px 40px rgba(37, 211, 102, 0.4);
+            cursor: pointer;
+            z-index: 1000;
+            animation: bounce 2s infinite;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: white;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.15);
+            box-shadow: 0 15px 50px rgba(37, 211, 102, 0.6);
+        }
+
+        .whatsapp-icon {
+            width: 40px;
+            height: 40px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: #25D366;
+        }
+
+        .whatsapp-text {
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInZoom {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-ctas {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .flow-step {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .flow-icon {
+                margin: 0;
+            }
+
+            .footer-info {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .whatsapp-float {
+                width: 60px;
+                height: 60px;
+                padding: 0;
+                justify-content: center;
+            }
+
+            .whatsapp-text {
+                display: none;
+            }
+        }
+
+        /* Scrollbar styling */
+        ::-webkit-scrollbar {
+            width: 10px;
+            height: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-darker);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, var(--accent-pink), var(--accent-orange));
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(135deg, var(--accent-orange), var(--accent-yellow));
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Sparkles -->
+    <div class="sparkles" id="sparkles"></div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="floating-emojis">
+            <span class="emoji" style="top: 20%; left: 10%;">🍔</span>
+            <span class="emoji" style="top: 60%; left: 80%; animation-delay: 5s;">☕</span>
+            <span class="emoji" style="top: 40%; right: 15%; animation-delay: 10s;">🍟</span>
+            <span class="emoji" style="bottom: 20%; left: 70%; animation-delay: 15s;">🌮</span>
+        </div>
+        
+        <div class="hero-badge">📍 Biswan | Fresh & Fast</div>
+        
+        <h1>ONE BITE.<br>BIG CRAVINGS.</h1>
+        
+        <p class="hero-subtext">
+            Fresh bites, fast orders & smart WhatsApp ordering. No apps. No waiting. Just vibes ✨
+        </p>
+        
+        <div class="hero-ctas">
+            <a href="#menu" class="btn btn-primary">View Menu</a>
+            <a href="#whatsapp" class="btn btn-secondary">Order on WhatsApp</a>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section class="menu-section" id="menu">
+        <div class="section-header">
+            <h2>Popular Bites 🍔</h2>
+            <p>Small bites. Big taste. Gen-Z approved.</p>
+        </div>
+        
+        <div class="menu-grid">
+            <div class="menu-card">
+                <span class="menu-card-emoji">🍔</span>
+                <h3>Classic Veg Burger</h3>
+                <p style="color: var(--text-gray); margin-top: 0.5rem;">Crispy patty, fresh veggies, special sauce</p>
+                <div class="menu-card-price">₹79</div>
+            </div>
+            
+            <div class="menu-card">
+                <span class="menu-card-emoji">🧀</span>
+                <h3>Cheese Fries</h3>
+                <p style="color: var(--text-gray); margin-top: 0.5rem;">Golden fries loaded with melted cheese</p>
+                <div class="menu-card-price">₹99</div>
+            </div>
+            
+            <div class="menu-card">
+                <span class="menu-card-emoji">☕</span>
+                <h3>Cold Coffee</h3>
+                <p style="color: var(--text-gray); margin-top: 0.5rem;">Chilled perfection with whipped cream</p>
+                <div class="menu-card-price">₹89</div>
+            </div>
+            
+            <div class="menu-card">
+                <span class="menu-card-emoji">🌮</span>
+                <h3>Spicy Tacos</h3>
+                <p style="color: var(--text-gray); margin-top: 0.5rem;">Mexican vibes with Indian twist</p>
+                <div class="menu-card-price">₹119</div>
+            </div>
+            
+            <div class="menu-card">
+                <span class="menu-card-emoji">🍕</span>
+                <h3>Mini Pizza</h3>
+                <p style="color: var(--text-gray); margin-top: 0.5rem;">Personal pan perfection</p>
+                <div class="menu-card-price">₹149</div>
+            </div>
+            
+            <div class="menu-card">
+                <span class="menu-card-emoji">🥤</span>
+                <h3>Fresh Lemonade</h3>
+                <p style="color: var(--text-gray); margin-top: 0.5rem;">Handcrafted with mint & lime</p>
+                <div class="menu-card-price">₹59</div>
+            </div>
+            
+            <div class="menu-card">
+                <span class="menu-card-emoji">🍰</span>
+                <h3>Brownie Delight</h3>
+                <p style="color: var(--text-gray); margin-top: 0.5rem;">Fudgy goodness with ice cream</p>
+                <div class="menu-card-price">₹129</div>
+            </div>
+            
+            <div class="menu-card">
+                <span class="menu-card-emoji">🥪</span>
+                <h3>Club Sandwich</h3>
+                <p style="color: var(--text-gray); margin-top: 0.5rem;">Triple-decker loaded goodness</p>
+                <div class="menu-card-price">₹139</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Order Flow Section -->
+    <section class="order-flow-section" id="order-flow">
+        <div class="section-header">
+            <h2>🤖 Smart Order System</h2>
+            <p>AI + WhatsApp = Easy orders, full control</p>
+        </div>
+        
+        <div class="flow-container">
+            <div class="flow-step">
+                <div class="flow-number">01</div>
+                <div class="flow-content">
+                    <h3>Send WhatsApp Order</h3>
+                    <p>Just message what you want. Our AI understands your cravings instantly.</p>
+                </div>
+                <div class="flow-icon">💬</div>
+            </div>
+            
+            <div class="flow-step">
+                <div class="flow-number">02</div>
+                <div class="flow-content">
+                    <h3>AI Collects Details</h3>
+                    <p>Smart bot asks for items, delivery address, and contact number automatically.</p>
+                </div>
+                <div class="flow-icon">🤖</div>
+            </div>
+            
+            <div class="flow-step">
+                <div class="flow-number">03</div>
+                <div class="flow-content">
+                    <h3>Owner Confirms</h3>
+                    <p>We check availability and confirm if we're ready or busy. Full transparency!</p>
+                </div>
+                <div class="flow-icon">✅</div>
+            </div>
+            
+            <div class="flow-step">
+                <div class="flow-number">04</div>
+                <div class="flow-content">
+                    <h3>Choose Payment</h3>
+                    <p>UPI QR code sent after confirmation, or pay cash on delivery. Your choice!</p>
+                </div>
+                <div class="flow-icon">💳</div>
+            </div>
+            
+            <div class="flow-step">
+                <div class="flow-number">05</div>
+                <div class="flow-content">
+                    <h3>Order Confirmed</h3>
+                    <p>Get instant confirmation message. Track your order via WhatsApp updates.</p>
+                </div>
+                <div class="flow-icon">🎉</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials-section" id="testimonials">
+        <div class="section-header">
+            <h2>What People Say 💬</h2>
+            <p>Real vibes from real customers</p>
+        </div>
+        
+        <div class="testimonials-scroll">
+            <div class="testimonial-card">
+                <div class="testimonial-avatar">😎</div>
+                <p class="testimonial-text">"Bro the WhatsApp ordering is next level! No app download, just text and chill. Coffee was fire too 🔥"</p>
+                <p class="testimonial-name">- Rahul, Student</p>
+            </div>
+            
+            <div class="testimonial-card">
+                <div class="testimonial-avatar">🌟</div>
+                <p class="testimonial-text">"Finally a cafe that gets it! Quick, tasty, and that cheese fries... chef's kiss! 💯"</p>
+                <p class="testimonial-name">- Priya, Designer</p>
+            </div>
+            
+            <div class="testimonial-card">
+                <div class="testimonial-avatar">✨</div>
+                <p class="testimonial-text">"Late night cravings sorted! Ordered at 11 PM, got my burger by 11:30. This is the future fr fr 🚀"</p>
+                <p class="testimonial-name">- Arjun, Developer</p>
+            </div>
+            
+            <div class="testimonial-card">
+                <div class="testimonial-avatar">💖</div>
+                <p class="testimonial-text">"Love the vibe! Cool ordering system + amazing food = perfect combo. My go-to spot now!"</p>
+                <p class="testimonial-name">- Sneha, Content Creator</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer" id="footer">
+        <div class="footer-content">
+            <h3>One Bite Cafe</h3>
+            
+            <div class="footer-info">
+                <div class="footer-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>Biswan, Uttar Pradesh</span>
+                </div>
+                <div class="footer-item">
+                    <i class="fas fa-phone"></i>
+                    <span>+91 12345 67890</span>
+                </div>
+                <div class="footer-item">
+                    <i class="fas fa-clock"></i>
+                    <span>10 AM - 11 PM Daily</span>
+                </div>
+            </div>
+            
+            <div class="social-links">
+                <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="social-link"><i class="fab fa-facebook"></i></a>
+                <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+            </div>
+            
+            <p class="footer-tagline">Made by Krishna for local businesses | © 2026 One Bite Cafe</p>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/911234567890?text=Hi!%20I%20want%20to%20order%20from%20One%20Bite%20Cafe" class="whatsapp-float" target="_blank">
+        <div class="whatsapp-icon">
+            <i class="fab fa-whatsapp"></i>
+        </div>
+        <span class="whatsapp-text">Order on WhatsApp</span>
+    </a>
+
+    <script>
+        // Sparkles generation
+        const sparklesContainer = document.getElementById('sparkles');
+        const sparkleSymbols = ['✨', '⭐', '💫', '🌟', '✦'];
+        
+        function createSparkle() {
+            const sparkle = document.createElement('div');
+            sparkle.className = 'sparkle';
+            sparkle.textContent = sparkleSymbols[Math.floor(Math.random() * sparkleSymbols.length)];
+            sparkle.style.left = Math.random() * 100 + '%';
+            sparkle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+            sparkle.style.animationDelay = Math.random() * 5 + 's';
+            sparklesContainer.appendChild(sparkle);
+            
+            setTimeout(() => sparkle.remove(), 15000);
+        }
+        
+        // Create initial sparkles
+        for (let i = 0; i < 20; i++) {
+            setTimeout(createSparkle, i * 500);
+        }
+        
+        // Keep creating sparkles
+        setInterval(createSparkle, 2000);
+
+        // Scroll reveal animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('reveal');
+                }
+            });
+        }, observerOptions);
+
+        // Observe menu cards
+        document.querySelectorAll('.menu-card').forEach((card, index) => {
+            card.style.transitionDelay = `${index * 0.1}s`;
+            observer.observe(card);
+        });
+
+        // Observe flow steps
+        document.querySelectorAll('.flow-step').forEach((step, index) => {
+            step.style.transitionDelay = `${index * 0.2}s`;
+            observer.observe(step);
+        });
+
+        // Observe footer
+        observer.observe(document.querySelector('.footer'));
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add parallax effect to hero
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('.hero');
+            if (hero) {
+                hero.style.transform = `translateY(${scrolled * 0.5}px)`;
+            }
+        });
+
+        // Animate floating emojis on mouse move
+        document.addEventListener('mousemove', (e) => {
+            const emojis = document.querySelectorAll('.emoji');
+            const x = e.clientX / window.innerWidth;
+            const y = e.clientY / window.innerHeight;
+            
+            emojis.forEach((emoji, index) => {
+                const speed = (index + 1) * 10;
+                const xMove = (x - 0.5) * speed;
+                const yMove = (y - 0.5) * speed;
+                emoji.style.transform = `translate(${xMove}px, ${yMove}px)`;
+            });
+        });
+
+        // Add loading animation
+        window.addEventListener('load', () => {
+            document.body.style.opacity = '0';
+            setTimeout(() => {
+                document.body.style.transition = 'opacity 0.5s ease';
+                document.body.style.opacity = '1';
+            }, 100);
+        });
+    </script>
+</body>
+</html>
